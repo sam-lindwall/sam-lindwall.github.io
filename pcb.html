@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto-Dimming LED Board | Sam Lindwall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="index.html">Sam Lindwall</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" class="here">Projects</a>
+      <a href="goals.html">Career Goals</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+<p><a href="projects.html">&larr; All projects</a></p>
+<h1>Auto-dimming LED board</h1>
+<p class="sub">ECE 1100 Discovery Project &middot; Fall 2026 &middot; Altium</p>
+
+<figure style="max-width: 360px;">
+  <img src="pcb-render.png" alt="3D render of my Christmas-tree-shaped LED board in Altium">
+  <figcaption>3D render of my board layout in Altium.</figcaption>
+</figure>
+
+<h2>Description</h2>
+<p>A PCB with an LED that gets brighter as the room gets darker and dimmer as the room gets brighter. I designed it as my onboarding project for WEAR @ GT (Wearable Exoskeletons and Assistive Robotics at Georgia Tech).</p>
+
+<h2>Components</h2>
+<ul>
+  <li><strong>Power.</strong> A USB-C connector supplies 5 V.</li>
+  <li><strong>Light sensing.</strong> A photoresistor sits in a voltage divider. Its resistance drops as light increases, so the divider's output voltage goes up when it's bright and down when it's dark.</li>
+  <li><strong>Ramp.</strong> An NE555 timer runs in astable (free-running) mode, charging and discharging a capacitor between 1/3 and 2/3 of the supply voltage, about 1.67 V to 3.33 V.</li>
+  <li><strong>Comparator.</strong> An LM311 compares the ramp to the light voltage. Whenever the ramp is above the light voltage, the comparator pulls the LED's cathode low and the LED turns on. That makes a PWM signal whose duty cycle depends on how bright the room is. At 1 kHz your eye just sees the average brightness, not flicker.</li>
+</ul>
+<p>The main design problem was getting the two voltage ranges to line up. The light voltage has to swing across the same window that the ramp covers, or part of the LED's brightness range is wasted. I put a 15 k&Omega; resistor in parallel with the photoresistor so the combined resistance can never go to infinity, then picked the other divider resistors so the output stays between about 1.66 V in total darkness and 3.31 V in very bright light. That lands just inside the ramp's 1.67&ndash;3.33 V window. In the dark the LED is on for the whole cycle, and in bright light it's only on for a sliver of it.</p>
+<p>After the schematic, I assigned footprints in Altium and laid out the board. It's a mix of surface-mount parts (the 555 and the small resistors and capacitors) and through-hole parts (the LM311, the LED, the photoresistor and most of the resistors), with a 0.1 &micro;F decoupling capacitor on each chip's supply.</p>
+
+<figure>
+  <img src="schematic.png" alt="Schematic of the LED board: USB-C power, light-sensing voltage divider, 555 timer, and LM311 comparator driving the LED">
+  <figcaption>The full schematic: USB-C power, light-sensing divider, 555 ramp, and comparator driving the LED.</figcaption>
+</figure>
+
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    Sam Lindwall &middot; <a href="mailto:slindwall3@gatech.edu">slindwall3@gatech.edu</a> &middot; <a href="https://github.com/sam-lindwall">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>
